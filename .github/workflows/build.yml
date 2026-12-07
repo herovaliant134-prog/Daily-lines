@@ -28,11 +28,21 @@ jobs:
           gradle-version: '8.9'
 
       
+      
       - name: Extract Android project
         run: |
           mkdir android-project
           unzip DailyLines_Android_Project.zip -d android-project
           find android-project/app/src/main/res -type f -name '*.xml' -exec sed -i '/windowDimAmount/d' {} +
+          cat >> android-project/app/build.gradle <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          EOF
+
           
 
       - name: Build APK
