@@ -30,7 +30,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir android-project
-          unzip DailyLines_Android_Project.zip -d android-project
+          unzip DailyLines_Android_Project.zip -d android-project           grep -rl 'windowDimAmount' android-project/app/src/main/res --include='*.xml' | xargs -r sed -i '/windowDimAmount/d'
 
       - name: Build APK
         run: |
