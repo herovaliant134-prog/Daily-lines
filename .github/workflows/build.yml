@@ -27,9 +27,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      
-      
-      - 
       - name: Extract Android project
         run: |
           mkdir android-project
@@ -41,9 +38,6 @@ jobs:
               targetCompatibility = '17'
           }
           EOF
-
-
-          
 
       - name: Build APK
         run: |
